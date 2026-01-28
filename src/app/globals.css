@@ -1,0 +1,93 @@
+/* src/app/globals.css */
+
+/* ------------------------ */
+/* 1. Tailwind Base Import  */
+/* ------------------------ */
+@import "tailwindcss";
+
+
+/* ------------------------ */
+/* 2. Theme Variables       */
+/* ------------------------ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Fonts from next/font */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* @theme inline */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+
+/* ------------------------ */
+/* 3. Global Layout Fixes   */
+/* ------------------------ */
+
+html {
+  /* ✅ แก้คำผิดจาก crollbar เป็น scrollbar */
+  scrollbar-gutter: stable; 
+  
+  /* ป้องกันการเลื่อนแนวนอนของทั้งหน้า */
+  overflow-x: hidden; 
+  
+  /* ส่วน overflow-y: scroll; เอาออกได้ถ้าใช้ scrollbar-gutter แล้ว 
+     แต่ถ้าอยากบังคับให้มีแท่ง scroll ตลอดเวลา ใส่ไว้ก็ได้ครับ */
+}
+
+body {
+  overflow-x: hidden;
+  /* padding-right: 0 !important; <-- แนะนำให้ลบ หรือ comment ออก 
+     เพราะ Mantine จัดการเรื่องนี้ดีแล้ว การไปบังคับ 0 อาจทำให้ layout ขยับเวลาเปิด Modal */
+     
+  background: var(--background);
+  color: var(--foreground);
+  
+  /* ป้องกันการเด้ง (Rubber banding) ของทั้งหน้าจอ */
+  overscroll-behavior-y: none;
+}
+
+/* --------------------------------------------------------- */
+/* 4. 🔴 HEADSHOT FIX: แก้ปัญหา Dropdown ตารางกระตุก (สำคัญ) */
+/* --------------------------------------------------------- */
+/* Code นี้จะสั่งให้ Dropdown เมนูของ Mantine (รวมถึงตัว Filter)
+   เมื่อเลื่อนสุดแล้ว "ห้าม" ไปดึงหน้าจอหลักให้ขยับ (Scroll Chaining)
+*/
+.mantine-Menu-dropdown, 
+.mantine-Select-dropdown,
+.mantine-Popover-dropdown,
+.mantine-MultiSelect-dropdown {
+  /* จำกัดความสูงไม่ให้ยาวล้นจอ (ปรับเลขได้ตามชอบ) */
+  max-height: 80vh !important; 
+  
+  /* ให้ Scroll ภายในตัวเองได้ */
+  overflow-y: auto !important;
+  
+  /* ⛔️ KEYWORD สำคัญ: เลื่อนสุดแล้วหยุดตรงนั้น อย่าไปกวน Body */
+  overscroll-behavior: contain; 
+}
+
+
+/* ------------------------ */
+/* 5. Optional Improvements */
+/* ------------------------ */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}

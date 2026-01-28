@@ -1,0 +1,28 @@
+{
+  "HomePage": {
+    "title": "Welcome to Merchrovel",
+    "login": "Login"
+  },
+  "Dashboard": {
+    "title": "Product Management",
+    "addProduct": "Add Product",
+    "table": {
+      "image": "Image",
+      "name": "Name",
+      "description": "Description",
+      "price": "Price",
+      "action": "Action"
+    },
+    "form": {
+      "name": "Product Name",
+      "description": "Description",
+      "price": "Price",
+      "image": "Product Image",
+      "upload": "Upload Image",
+      "remove": "Remove Image",
+      "save": "Save",
+      "create": "Create Product",
+      "update": "Update Product"
+    }
+  }
+}

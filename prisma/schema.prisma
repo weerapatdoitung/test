@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  price       Decimal
+
+  image       String?
+
+  image       String?  
+  
+  created_at  DateTime @default(now())
+  
+  @@map("Products")
+
+  categoryId  Int?      
+  category    Category? @relation(fields: [categoryId], references: [id]) 
+    
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+
+  resetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  
+  userId    Int      
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+//Category Product
+
+model Category {
+  id        Int       @id @default(autoincrement()) 
+  name      String    
+  
+  
+  products  Product[] 
+}
